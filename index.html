@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0d0509" />
+  <title>Happy B'Day Jenny ✦</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cinzel:wght@400;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Outfit:wght@300;400&display=swap" rel="stylesheet" />
+
+  <!-- Swiper CSS (CDN) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+  <!-- AOS CSS (CDN) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" />
+
+  <!-- GLightbox CSS (CDN) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css" />
+
+  <!-- Project CSS — ORDER MATTERS -->
+  <link rel="stylesheet" href="./css/style.css" />
+  <link rel="stylesheet" href="./css/effects.css" />
+  <link rel="stylesheet" href="./css/animation.css" />
+  <link rel="stylesheet" href="./css/gallery.css" />
+  <link rel="stylesheet" href="./css/responsive.css" />
+  <link rel="stylesheet" href="./css/alignment-fix.css" />
+  <link rel="stylesheet" href="./css/enhancements.css" />
+  <link rel="stylesheet" href="./css/ice-theme.css" />
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════
+     FLOATING HEARTS (ambient, fixed overlay)
+═══════════════════════════════════════════════════════════════ -->
+<div class="floating-hearts" id="floatingHearts" aria-hidden="true"></div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     GLOBAL CINEMATIC BACKGROUND
+═══════════════════════════════════════════════════════════════ -->
+<div class="global-bg" aria-hidden="true">
+  <!-- Three.js 3D particle layer -->
+  <canvas class="three-canvas" id="threeCanvas"></canvas>
+  <canvas class="bg-canvas" id="bgCanvas"></canvas>
+  <div class="bg-aurora bg-aurora-1"></div>
+  <div class="bg-aurora bg-aurora-2"></div>
+  <div class="bg-aurora bg-aurora-3"></div>
+  <div class="bg-mesh"></div>
+  <div class="bg-noise"></div>
+  <div class="bg-orb bg-orb-a"></div>
+  <div class="bg-orb bg-orb-b"></div>
+  <div class="bg-orb bg-orb-c"></div>
+  <div class="bg-orb bg-orb-d"></div>
+  <div class="bg-fog"></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     CINEMATIC INTRO SCREEN
+═══════════════════════════════════════════════════════════════ -->
+<div class="intro" id="intro" role="dialog" aria-label="Birthday intro">
+  <div class="intro-bg"></div>
+  <canvas class="intro-canvas" id="introCanvas"></canvas>
+  <div class="intro-aurora" aria-hidden="true"></div>
+  <div class="intro-content">
+    <div class="intro-logo" id="introLogo" aria-hidden="true">♡</div>
+    <div class="intro-lines">
+      <span class="intro-line-text" id="iLine1">A Luxury Birthday Experience</span>
+      <div class="intro-line-large" aria-label="Happy Birthday">Happy B'day</div>
+      <span class="intro-line-sub" id="iLine3">with all my love</span>
+    </div>
+    <div class="intro-rule" id="introRule"></div>
+    <div class="intro-date-line" id="introDateLine"></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     NAVBAR
+═══════════════════════════════════════════════════════════════ -->
+<nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a class="nav-logo" href="#hero" aria-label="Home">
+      <span class="nav-brand-heart">♡</span>
+      <span class="nav-brand-name">Kanjeng Jenny Birthday</span>
+    </a>
+
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+
+    <ul class="nav-links" id="navLinks" role="list">
+      <li><a class="nav-link" href="#hero">Home</a></li>
+      <li><a class="nav-link" href="#gallery">Gallery</a></li>
+      <li><a class="nav-link" href="#reasons">Reasons</a></li>
+      <li><a class="nav-link" href="#message">Message</a></li>
+      <li><a class="nav-link" href="#finale">Final</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════════════════════
+     HERO
+═══════════════════════════════════════════════════════════════ -->
+<section class="hero" id="hero">
+  <div class="hero-parallax-layer" aria-hidden="true">
+    <div class="hero-orb hero-orb-1"></div>
+    <div class="hero-orb hero-orb-2"></div>
+    <div class="hero-orb hero-orb-3"></div>
+    <div class="hero-streak hero-streak-1"></div>
+    <div class="hero-streak hero-streak-2"></div>
+    <div class="hero-streak hero-streak-3"></div>
+  </div>
+
+  <canvas class="hero-bokeh-canvas" id="heroBokeh" aria-hidden="true"></canvas>
+  <div class="hero-particles" id="heroParticles" aria-hidden="true"></div>
+  <div class="hero-vignette" aria-hidden="true"></div>
+
+  <div class="hero-content">
+    <p class="hero-eyebrow">✦ &nbsp; A Birthday Celebration &nbsp; ✦</p>
+
+    <div class="hero-title-wrap">
+      <span class="hero-script">Happy</span>
+      <div class="hero-title-rule" aria-hidden="true"></div>
+      <span class="hero-serif">Birthday</span>
+      <span class="hero-name">My Love</span>
+    </div>
+
+    <div class="hero-ornament" aria-hidden="true">
+      <div class="hero-orn-line"></div>
+      <span class="hero-orn-diamond">✦</span>
+      <div class="hero-orn-line"></div>
+    </div>
+
+    <p class="hero-date" id="heroDate"></p>
+    <p class="hero-tagline">Today the universe celebrates you</p>
+
+    <div class="hero-cta-wrap">
+      <a href="#gallery" class="btn-luxury" data-magnetic aria-label="Explore gallery">
+        <span class="btn-glow"></span>
+        <span class="btn-shine"></span>
+        <span class="btn-text">Explore ✦</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-divider" aria-hidden="true">
+    <div class="divider-line"></div>
+    <span class="divider-diamond">✦</span>
+    <div class="divider-line"></div>
+  </div>
+
+  <div class="hero-scroll-indicator" aria-hidden="true">
+    <div class="scroll-mouse"><div class="scroll-wheel"></div></div>
+    <span>scroll</span>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     GALLERY
+═══════════════════════════════════════════════════════════════ -->
+<section class="gallery-section" id="gallery">
+  <div class="section-header" data-aos="fade-up">
+    <p class="section-pre">Just Her</p>
+    <h2 class="section-title">A Gallery of Her Beauty</h2>
+    <p class="section-sub">Every picture proves how effortlessly she shines.</p>
+  </div>
+
+  <div class="gallery-swiper-wrap">
+    <!-- Arrows must be OUTSIDE #gallerySwiper for correct positioning -->
+    <button class="gallery-prev" aria-label="Previous slide">&#8592;</button>
+    <button class="gallery-next" aria-label="Next slide">&#8594;</button>
+
+    <div id="gallerySwiper" class="swiper">
+      <div class="swiper-wrapper">
+        <!-- Slides injected by script.js -->
+      </div>
+    </div>
+
+    <div class="gallery-pagination swiper-pagination"></div>
+  </div>
+
+  <div class="gallery-hint" aria-hidden="true">
+    <div class="gallery-hint-line"></div>
+    <p>Swipe to explore</p>
+    <div class="gallery-hint-line"></div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     REASONS
+═══════════════════════════════════════════════════════════════ -->
+<section class="reasons-section" id="reasons">
+  <div class="reasons-bg-glow" aria-hidden="true"></div>
+
+  <div class="section-header" data-aos="fade-up">
+    <p class="section-pre">Why I Love You</p>
+    <h2 class="section-title">A Thousand Reasons &amp; Counting</h2>
+    <p class="section-sub">Just a few of the infinite ways you make my world magnificent</p>
+  </div>
+
+  <div class="reasons-grid">
+    <article class="reason-card tilt-card" data-aos="fade-up" data-aos-delay="0">
+      <p class="reason-number">01</p>
+      <span class="reason-icon">🌹</span>
+      <h3 class="reason-title">Your Radiance</h3>
+      <p class="reason-text">You walk into a room and everything becomes more beautiful. It is an entirely unfair talent.</p>
+      <div class="reason-glow"></div>
+    </article>
+
+    <article class="reason-card tilt-card" data-aos="fade-up" data-aos-delay="80">
+      <p class="reason-number">02</p>
+      <span class="reason-icon">💫</span>
+      <h3 class="reason-title">Your Laughter</h3>
+      <p class="reason-text">The sound of your laugh is the best song ever written. I would listen to it forever.</p>
+      <div class="reason-glow"></div>
+    </article>
+
+    <article class="reason-card tilt-card" data-aos="fade-up" data-aos-delay="160">
+      <p class="reason-number">03</p>
+      <span class="reason-icon">✨</span>
+      <h3 class="reason-title">Your Kindness</h3>
+      <p class="reason-text">The way you treat people — with such gentle grace — reminds me every day what beauty truly means.</p>
+      <div class="reason-glow"></div>
+    </article>
+
+    <article class="reason-card tilt-card" data-aos="fade-up" data-aos-delay="240">
+      <p class="reason-number">04</p>
+      <span class="reason-icon">🌙</span>
+      <h3 class="reason-title">Your Strength</h3>
+      <p class="reason-text">You carry the world with elegance and never let anything dim the light you carry inside you.</p>
+      <div class="reason-glow"></div>
+    </article>
+
+    <article class="reason-card tilt-card" data-aos="fade-up" data-aos-delay="320">
+      <p class="reason-number">05</p>
+      <span class="reason-icon">🌸</span>
+      <h3 class="reason-title">Your Heart</h3>
+      <p class="reason-text">Loving you feels like coming home to a place I never knew I was missing until you.</p>
+      <div class="reason-glow"></div>
+    </article>
+
+    <article class="reason-card tilt-card" data-aos="fade-up" data-aos-delay="400">
+      <p class="reason-number">06</p>
+      <span class="reason-icon">⭐</span>
+      <h3 class="reason-title">Simply You</h3>
+      <p class="reason-text">Every little thing — your voice, your smile, your thoughts — I love every single piece of you.</p>
+      <div class="reason-glow"></div>
+    </article>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     MESSAGE
+═══════════════════════════════════════════════════════════════ -->
+<section class="message-section" id="message">
+  <div class="message-bg-orb msg-orb-1" aria-hidden="true"></div>
+  <div class="message-bg-orb msg-orb-2" aria-hidden="true"></div>
+
+  <div class="message-container">
+    <div class="section-header" data-aos="fade-up">
+      <p class="section-pre">A Letter For You</p>
+      <h2 class="section-title">Words From My Heart</h2>
+    </div>
+
+    <div class="message-card tilt-card">
+
+      <!-- ✏️ EDITABLE LETTER — edit your personal message below -->
+      <div class="message-letter">
+        <span class="message-letter-label">✦ &nbsp; a letter, just for you &nbsp; ✦</span>
+
+        <div class="message-text">
+          <!--
+            ══════════════════════════════════════════════
+            ✏️  TULIS PESANMU DI SINI
+            Setiap <p class="message-para"> = satu paragraf.
+            Gunakan <span class="message-highlight">teks</span>
+            untuk kalimat yang ingin kamu tonjolkan.
+            ══════════════════════════════════════════════
+          -->
+
+          <p class="message-para">
+            Haii, ini ulang tahun pertama bersama aku ya? Rasanya aneh banget ya kalo liat kebelakangan ternyata cerita kita bisa berjalan sampai hari ini, bahkan aku kira aku cuma bakal jadi orang yang inget sama tanggal ulang tahun kamu aja, kalo sekarang belum bisa jadi dan ngasih apa apa semoga setiap perayaan ulang tahun kamu dan aku kita berdua selalu upgrade dalam segala hal ya, pola pikir, status sosial, kebahagiaan, ketakwaan, kayanya kamu udah agak mual sih denger aku minta maaf karena belum jadi sosok ideal yang bisa jadi pasangan kamu, yaaa semoga ditengah jalan kamu ga milih buat berenti karena aku yang masih berproses, aku selalu ngerasa bahagia sepenuhnya bisa kenal orang seperti kamu disatu sisi mungkin kamu ngerasa diri kamu ga sebegitunya, tapi di pandanganku aku ngerasa kamu orang yang layak buat ngerasa bahagia karena banyak banget ngelewatin hal yang ngebentuk kamu sampe kaya sekarang, coba kamu sempatkan liat kebelakang sudah sejauh apa kamu ngelangkah, yakan? 
+          </p>
+
+          <p class="message-para">
+            Semoga kamu masih selalu dengan energi dan ambisi yang sama ya sayang, kedepannya semoga energi itu masih sama ya, aku tau kamu selalu bisa manjat ke tebing yang lebih tinggi dengan segala usaha kamu, kali ini kita lakuin sama sama ya kamu jangan pernah ngerasa sendirian lagi, sesusah apapun jalannya seberat apapun ngejalaninnya kamu harus tau kamu gapernah sendirian, aku ga berharap lebih terhadap kamu, karena kamu memang sudah lebih dari yang aku harapkan, aku selalu berdoa untuk semua keinginan kamu agar segera terlaksana, selalu diberi kesehatan, selalu diberi kekuatan dalam menjalani hari hari kamu yang aku sendiri tau ga selalu mudah tapi kamu selalu berhasil menyelesaikannya dengan baik bahkan hampir sempurna, bukan cuma kamu kok yang bisa liat potensi aku, tapi aku juga bisa liat potensi besar yang ada di diri kamu, aku yakin 5-10 tahun kedepan kamu akan berada jauh lebih layak, lebih baik lagi kehidupannya
+          </p>
+
+          <p class="message-para">
+            Semoga segala proses kamu selalu bisa di lihat dan didampingi kedua orang tua kamu ya semoga mereka berumur panjang juga, kamu hebat tau udah bisa sampe dititik ini di tahap yang memang banyak sekali orang dambakan, kamu selalu jadi alasan bahagia temen temen kamu, zara yang ngerasa kamu bisa jadi kakak yang baik buat dia, rian yang bisa ngerasain makanan makanan enak karena selalu kamu ajak, risma yang bahkan dia berani mempertaruhkan hidupnya untuk hidup hanya bersama kamu, itu berarti kamu sangat berarti dimata sahabat sahabat kamu, kamu jangan bosen ya buat jadi orang baik sayang, kalo aku, aku gatau rasa syukur seperti apa yang bisa digambarkan setelah aku kenal dan bisa jadi temen cerita kamu setiap harinya.
+          </p>
+
+          <p class="message-para">
+            Semoga kita juga bisa jadi orang orang yang meringankan hidup kamu ketika memang lagi berat beratnya, akan selalu ada ucapan seperti ini untuk setiap perayaan hari ulang tahun kamu, dari yang ke 24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110. Aku gatau ya kamu berumur sampe 110 atau engga tapi i mean aku pengen selalu jadi pengucap ulang tahun terpanjang kamu selama lamanya hihihi, kamu pasti bisa kebanyak tempat tempat indah tempat tempat lucu tempat tempat cantik diluar sana, aku percaya itu, semua orang yang deket sama kamu kenal sama kamu aku yakin pernah terlintas di lidah dan pikiran mereka mengucap syukur telah dipertemukan dengan kamu. Semoga di dunia yang mulai ga waras dan ga sehat ini kamu tetap berpayung Tuhan ya, tidak mendekati larangannya dan tetap menjaga apa yang memang telah Tuhan tentukan yang baik untuk hidup. Once again happy birthday my love life, hidup lebih baik ya Marie Katharina Jenny Nasution. I will always love you. Im promise, i will.
+          </p>
+        </div>
+
+        <div class="message-signature">
+          <span class="message-signature-name">Dengan segenap cinta</span>
+          <span class="message-signature-sub">✦ &nbsp; Prince G &nbsp; ✦</span>
+        </div>
+      </div>
+      <!-- ✏️ END EDITABLE LETTER -->
+
+      <!-- Closing -->
+      <div class="message-final">
+        <div class="message-final-rule">
+          <div class="divider-line"></div>
+          <span class="divider-diamond">✦</span>
+          <div class="divider-line"></div>
+        </div>
+        <p class="message-final-text">Forever &amp; Always</p>
+        <p class="message-final-sub">With every beat of my heart — Happy Birthday, my love.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     FINALE
+═══════════════════════════════════════════════════════════════ -->
+<section class="finale-section" id="finale">
+  <canvas class="finale-canvas" id="finaleCanvas" aria-hidden="true"></canvas>
+  <div class="finale-glow-ring" aria-hidden="true"></div>
+  <div class="finale-hearts" id="finaleHearts" aria-hidden="true"></div>
+
+  <div class="finale-content">
+    <span class="finale-icon" aria-hidden="true">♡</span>
+    <p class="finale-pre">✦ &nbsp; the end &amp; the beginning &nbsp; ✦</p>
+    <h2 class="finale-title">Happy <em>Birthday</em></h2>
+
+    <div class="finale-divider" aria-hidden="true">
+      <div class="divider-line"></div>
+      <span class="divider-diamond">✦</span>
+      <div class="divider-line"></div>
+    </div>
+
+    <p class="finale-quote">"You are my today and all of my tomorrows."</p>
+    <p class="finale-wish">Here is to you — and to every magnificent year ahead. 🌹</p>
+
+    <button class="confetti-btn" id="confettiBtn" aria-label="Celebrate with confetti">
+      <span class="confetti-btn-glow"></span>
+      <span class="confetti-btn-text">✦ Celebrate ✦</span>
+    </button>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     FOOTER
+═══════════════════════════════════════════════════════════════ -->
+<footer class="footer">
+  <div class="footer-particles" id="footerParticles" aria-hidden="true"></div>
+  <div class="footer-divider" aria-hidden="true">
+    <div class="divider-line"></div>
+    <span class="divider-diamond">✦</span>
+    <div class="divider-line"></div>
+  </div>
+  <div class="footer-content">
+    <div class="footer-diamond" aria-hidden="true">♡</div>
+    <h3 class="footer-title">Made With Love</h3>
+    <p class="footer-sub">For the most extraordinary person in my world</p>
+    <p class="footer-quote">"In you, I found everything I never knew I was searching for."</p>
+    <p class="footer-copy">Happy Birthday &nbsp;✦&nbsp; With All My Love</p>
+  </div>
+</footer>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SCRIPTS
+     FIX: Only load ONE script file (script.js).
+     core.js / navbar.js / animation.js / slider.js dihapus dari
+     load list karena semua fungsinya sudah ada di script.js.
+     Loading keduanya = double GSAP registration + fungsi konflik.
+═══════════════════════════════════════════════════════════════ -->
+<!-- GSAP + Plugins -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/TextPlugin.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/CustomEase.min.js"></script>
+
+<!-- Lenis smooth scroll -->
+<script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+
+<!-- AOS -->
+<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+
+<!-- Swiper -->
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+<!-- Three.js -->
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+
+<!-- canvas-confetti -->
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+
+<!-- GLightbox -->
+<script src="https://cdn.jsdelivr.net/npm/glightbox/dist/js/glightbox.min.js"></script>
+
+<!-- Project JS — single orchestrator file -->
+<script src="./js/script.js"></script>
+<!-- Enhancement JS -->
+<script src="./js/enhancements.js"></script>
+</body>
+</html>
